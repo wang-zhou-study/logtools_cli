@@ -1,59 +1,79 @@
 # Log Tools
 
-一个用于练习 Python 文件读写和命令行工具设计的简易日志工具集。
+一个基于 Python 的命令行日志工具（CLI），
+用于查看、筛选和分析日志文件内容。
 
-该项目以 CLI（Command Line Interface）的形式运行，
-支持查看、筛选和分析日志文件内容。
+该项目以可安装的 CLI 工具形式运行，支持子命令、配置兜底和版本管理。
 
 ---
 
-## 功能
+## 功能特性
 
-- 查看日志内容
+- 查看日志文件内容
 - 按关键词筛选日志（不区分大小写）
-- 分析日志行数和字符数
-- 查看日志首行和末行
+- 统计日志行数
+- 可选显示日志首行和末行（--detail）
+- 支持配置文件指定默认日志路径
+- 提供标准 CLI 帮助与版本信息
 
 ---
 
 ## 使用方式
 
+### 查看帮助
+
+```bash
+logtools --help
+```
+
+## 使用方式
+
+### 查看帮助
+```bash
+logtools -h
+```
+
 ### 查看日志
 
 ```bash
-python main.py view log.txt
+logtools view log.txt
 ```
 
 ### 按关键词查看
 ```bash
-python main.py view log.txt --keyword good
+logtools view log.txt --keyword 跑步
 ```
 
 ### 分析日志
 ```bash
-python main.py analyze log.txt 
+logtools analyze log.txt 
 ```
 
 ### 显示详细分析
 ```bash
-python main.py analyze log.txt --detail
+logtools analyze log.txt --detail
 ```
 
 ### 统计行数
 ```bash
-python main.py count log.txt 
+logtools count log.txt 
 ```
 
 ## 项目结构
 
 ```text
-log_tools/
-├── main.py
-├── view_log.py
-├── analyze_log.py
-├── count_log.py
-├── log.txt
-└── README.md
+cli_tools/
+├── logtools/
+│   ├── __init__.py
+│   ├── cli.py
+│   ├── view_log.py
+│   ├── analyze_log.py
+│   ├── count_log.py
+│   ├── config_loader.py
+│   └── config.json
+├── README.md
+├── CHANGELOG.md
+└── pyproject.toml
 ```
 
 ## 技术要点
@@ -63,4 +83,4 @@ log_tools/
 - CLI 命令分发模式
 
 ## 项目状态
-当前为功能稳定版本，后续可扩展为完整的日志工具集。
+当前为功能稳定版本，后续可扩展为多的日志分析能力

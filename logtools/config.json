@@ -1,0 +1,5 @@
+{
+    "default_log_file": "log.txt",
+    "ignore_case": true,
+    "show_line_number": true
+}

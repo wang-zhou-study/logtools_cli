@@ -8,7 +8,8 @@ from logtools import __version__
 from logtools.config_loader import load_config
 from logtools.view_log import view_log
 from logtools.analyze_log import analyze_log
-from logtools.count_log import count_log   
+from logtools.count_log import count_log
+from logtools.logger import setup_logger   
 
 def handle_view(args):
     config = load_config()
@@ -51,6 +52,12 @@ def main():
         dest="command",
         help="可用命令",
         required=True
+    )
+
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="显示调试日志"
     )
 
     # view 命令
@@ -99,6 +106,7 @@ def main():
     count_parser.set_defaults(func=handle_count)
 
     args = parser.parse_args()
+    setup_logger(args.verbose)
     
 
     if hasattr(args, "func"):

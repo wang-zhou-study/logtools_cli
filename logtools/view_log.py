@@ -1,4 +1,5 @@
 import os
+import sys
 
 def view_log(file_path, keyword=None):
     if not os.path.exists(file_path):
